@@ -18,3 +18,14 @@
 3. Why is it called
    [`UserOp`](https://github.com/cvc5/logos/blob/0f9411822731b9e258bee7462826597af6ec798d/Cpc/LogosTerm.lean#L25)
    and not, say, `SmtLibOp`?
+
+4. Runtime proof checking is limited to a few components of cvc5, for the
+   [correctness theorem](https://github.com/ajreynol/telos/blob/353d9e0f508301204a9ed15b5f1d796949940ef1/verification/TelosFull/Main.lean#L178-L180)
+   to hold, right? Then, why does the correctness theorem itself go through
+   eo/ethos/logos
+   ([`toEo`](https://github.com/ajreynol/telos/blob/353d9e0f508301204a9ed15b5f1d796949940ef1/Telos/Core/Node/ToEo.lean#L467),
+   [`eo_satisfiability`](https://github.com/cvc5/logos/blob/0f9411822731b9e258bee7462826597af6ec798d/Cpc/Spec.lean#L27-L28)),
+   and is not formalized for the (simpler) `Node`/`Script` data structures,
+   that nicely correspond to SMT-LIB? If we do that, we can translate to logos
+   only where needed in the proof, and never see eunoia terms in the theorem.
+   Right?
