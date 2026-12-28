@@ -1,6 +1,6 @@
 # Questions
 
-1. About the `Script` examples in
+1. About the `Script` examples that I created in
    [`Telos/Frontend/ScriptExamples.lean`](https://github.com/yoni206/telos/blob/00165d6/Telos/Frontend/ScriptExamples.lean#L12):
    why is the
    [`cast`](https://github.com/ajreynol/telos/blob/353d9e0f508301204a9ed15b5f1d796949940ef1/Telos/Frontend/Script.lean#L78)
