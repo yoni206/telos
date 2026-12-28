@@ -1,13 +1,20 @@
 # Questions
 
-1. About the `Script` examples in `Telos/Frontend/Script.lean`: why is the
-   `cast` field of `Assertion` needed? Why isn't the cast applied inline at
+1. About the `Script` examples in
+   [`Telos/Frontend/ScriptExamples.lean`](https://github.com/yoni206/telos/blob/00165d6/Telos/Frontend/ScriptExamples.lean#L12):
+   why is the
+   [`cast`](https://github.com/ajreynol/telos/blob/353d9e0f508301204a9ed15b5f1d796949940ef1/Telos/Frontend/Script.lean#L78)
+   field of `Assertion` needed? Why isn't the cast applied inline at
    each operator that needs it? In most cases `cast = node`, no?
 
-2. Using `Preprocess.inputNode` in `Script.satisfiability`
-   (`verification/TelosProofs/Solver/Correct.lean`) seems not very elegant.
-   Can't it be called from `eo_satisfiability` itself? That would make the
-   definition of satisfiability cleaner.
+2. Using
+   [`Preprocess.inputNode`](https://github.com/ajreynol/telos/blob/353d9e0f508301204a9ed15b5f1d796949940ef1/Telos/Preprocess/Pipeline.lean#L42)
+   in
+   [`Script.satisfiability`](https://github.com/ajreynol/telos/blob/353d9e0f508301204a9ed15b5f1d796949940ef1/verification/TelosProofs/Solver/Correct.lean#L35-L36)
+   seems not very elegant. Can't it be called from
+   [`eo_satisfiability`](https://github.com/cvc5/logos/blob/0f9411822731b9e258bee7462826597af6ec798d/Cpc/Spec.lean#L27-L28)
+   itself? That would make the definition of satisfiability cleaner.
 
-3. Why is it called `UserOp` (in Logos, `Cpc/LogosTerm.lean`) and not, say,
-   `SmtLibOp`?
+3. Why is it called
+   [`UserOp`](https://github.com/cvc5/logos/blob/0f9411822731b9e258bee7462826597af6ec798d/Cpc/LogosTerm.lean#L25)
+   and not, say, `SmtLibOp`?
