@@ -8,3 +8,6 @@
    (`verification/TelosProofs/Solver/Correct.lean`) seems not very elegant.
    Can't it be called from `eo_satisfiability` itself? That would make the
    definition of satisfiability cleaner.
+
+3. Why is it called `UserOp` (in Logos, `Cpc/LogosTerm.lean`) and not, say,
+   `SmtLibOp`?
