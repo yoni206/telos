@@ -15,7 +15,8 @@
    [`eo_satisfiability`](https://github.com/cvc5/logos/blob/0f9411822731b9e258bee7462826597af6ec798d/Cpc/Spec.lean#L27-L28)
    itself? That would make the definition of satisfiability cleaner.
 
-3. Why is it called
+3. Why is the Logos type of built-in SMT-LIB symbols (`Int`, `and`, `plus`,
+   ...) called
    [`UserOp`](https://github.com/cvc5/logos/blob/0f9411822731b9e258bee7462826597af6ec798d/Cpc/LogosTerm.lean#L25)
    and not, say, `SmtLibOp`?
 
