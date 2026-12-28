@@ -154,6 +154,45 @@ structure Script where
   /-- The reader's warnings (`Elab.State.warnings`), silenced by `-q`. -/
   warnings : Array String := #[]
 
+/-- A satisfiable integer script.
+`(declare-const x Int) (declare-const y Int)`
+`(assert (= (+ x y) 3)) (assert (> x y)) (check-sat)` -/
+example : Script :=
+  { decls := ["(declare-const x Int)", "(declare-const y Int)"]
+    names := {}
+    queries := []
+    logic := some "QF_LIA"
+    declared := [("x", .var "x" .integer), ("y", .var "y" .integer)]
+    assertions :=
+      [{ source := "(= (+ x y) 3)"
+         node := .ok (.app (.kind .EQUAL)
+           #[.app (.kind .ADD) #[.var "x" .integer, .var "y" .integer], .const (.integer 3)])
+         cast := .ok (.app (.kind .EQUAL)
+           #[.app (.kind .ADD) #[.var "x" .integer, .var "y" .integer], .const (.integer 3)])
+         lets := #[] },
+       { source := "(> x y)"
+         node := .ok (.app (.kind .GT) #[.var "x" .integer, .var "y" .integer])
+         cast := .ok (.app (.kind .GT) #[.var "x" .integer, .var "y" .integer])
+         lets := #[] }]
+    commands := [.checkSat] }
+
+/-- An unsatisfiable integer script (no integer `x` has `x + x = 1`).
+`(declare-const x Int) (assert (= (+ x x) 1)) (check-sat)` -/
+example : Script :=
+  { decls := ["(declare-const x Int)"]
+    names := {}
+    queries := []
+    logic := some "QF_LIA"
+    declared := [("x", .var "x" .integer)]
+    assertions :=
+      [{ source := "(= (+ x x) 1)"
+         node := .ok (.app (.kind .EQUAL)
+           #[.app (.kind .ADD) #[.var "x" .integer, .var "x" .integer], .const (.integer 1)])
+         cast := .ok (.app (.kind .EQUAL)
+           #[.app (.kind .ADD) #[.var "x" .integer, .var "x" .integer], .const (.integer 1)])
+         lets := #[] }]
+    commands := [.checkSat] }
+
 def ignored : List String := ["set-option", "set-info", "exit"]
 
 /-! ## Commands and notations read as others
