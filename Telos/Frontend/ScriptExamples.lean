@@ -1,30 +1,13 @@
 import Telos.Frontend.PostAsserts
 import Telos.Core.Node.ToEo
 
-/-!
-# Two concrete scripts, followed through the definition of `Script.satisfiability`
-
-`Script.satisfiability sc b` is
-`∃ as, inputAssertions sc = .ok as ∧ eo_satisfiability (Preprocess.inputNode as).toEo b`.
-For each script below we spell out the three intermediate values:
-
-1. `as`, the result of `inputAssertions`;
-2. `Preprocess.inputNode as`;
-3. `(Preprocess.inputNode as).toEo`.
-
-Every `example … := by native_decide` is checked by Lean (by evaluation) when
-this file is built.
--/
-
 namespace Telos.Frontend.ScriptExamples
 
 open Eo
 
 deriving instance DecidableEq for Except
 
-/-! ## An unsatisfiable script
-
-`(declare-const x Int) (assert (= (+ x x) 1)) (check-sat)` -/
+-- (declare-const x Int) (assert (= (+ x x) 1)) (check-sat)
 
 def unsatScript : Script :=
   { decls := ["(declare-const x Int)"]
@@ -41,14 +24,14 @@ def unsatScript : Script :=
          lets := #[] }]
     commands := [.checkSat] }
 
-/-- Step 1: the list `as` of assertions. -/
+-- inputAssertions
 def unsatAs : List Node :=
   [.app (.kind .EQUAL)
     #[.app (.kind .ADD) #[.var "x" .integer, .var "x" .integer], .const (.integer 1)]]
 
 example : inputAssertions unsatScript = .ok unsatAs := by native_decide
 
-/-- Step 2: one node, `(and (= (+ x x) 1) true true)`. -/
+-- inputNode: (and (= (+ x x) 1) true true)
 def unsatInput : Node :=
   .app (.kind .AND)
     #[.app (.kind .EQUAL)
@@ -58,11 +41,9 @@ def unsatInput : Node :=
 
 example : Preprocess.inputNode unsatAs = unsatInput := by native_decide
 
-/-- The Logos term of the variable `x : Int`. -/
 def xEo : Term := Term.UConst (constId "x") (Term.UOp UserOp.Int)
 
-/-- Step 3: the Logos (Eunoia) term. Operators are curried and n-ary ones are
-right-nested with their unit: `(+ x x)` becomes `(+ x (+ x 0))`. -/
+-- toEo
 def unsatEo : Term :=
   .Apply
     (.Apply (.UOp UserOp.and)
@@ -76,10 +57,8 @@ def unsatEo : Term :=
 
 example : unsatInput.toEo = unsatEo := by native_decide
 
-/-! ## A satisfiable script
-
-`(declare-const x Int) (declare-const y Int)`
-`(assert (= (+ x y) 3)) (assert (> x y)) (check-sat)` -/
+-- (declare-const x Int) (declare-const y Int)
+-- (assert (= (+ x y) 3)) (assert (> x y)) (check-sat)
 
 def satScript : Script :=
   { decls := ["(declare-const x Int)", "(declare-const y Int)"]
@@ -100,7 +79,7 @@ def satScript : Script :=
          lets := #[] }]
     commands := [.checkSat] }
 
-/-- Step 1: the list `as` of assertions. -/
+-- inputAssertions
 def satAs : List Node :=
   [.app (.kind .EQUAL)
      #[.app (.kind .ADD) #[.var "x" .integer, .var "y" .integer], .const (.integer 3)],
@@ -108,7 +87,7 @@ def satAs : List Node :=
 
 example : inputAssertions satScript = .ok satAs := by native_decide
 
-/-- Step 2: one node, `(and (= (+ x y) 3) (> x y) true true)`. -/
+-- inputNode: (and (= (+ x y) 3) (> x y) true true)
 def satInput : Node :=
   .app (.kind .AND)
     #[.app (.kind .EQUAL)
@@ -119,10 +98,9 @@ def satInput : Node :=
 
 example : Preprocess.inputNode satAs = satInput := by native_decide
 
-/-- The Logos term of the variable `y : Int`. -/
 def yEo : Term := Term.UConst (constId "y") (Term.UOp UserOp.Int)
 
-/-- Step 3: the Logos (Eunoia) term. -/
+-- toEo
 def satEo : Term :=
   .Apply
     (.Apply (.UOp UserOp.and)
